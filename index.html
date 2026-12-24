@@ -325,6 +325,23 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
   });
   window.addEventListener('appinstalled', function(){ addBtn.hidden = true; iosHelp.hidden = true; });
 
+  // Mise à jour automatique : recharge la page si la version en ligne a changé
+  var version = null;
+  function verifierVersion(){
+    if (document.visibilityState !== 'visible') return;
+    fetch('index.html', { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.text() : null; })
+      .then(function(html){
+        if (html === null) return;
+        if (version === null) version = html;
+        else if (html !== version) location.reload();
+      })
+      .catch(function(){});
+  }
+  verifierVersion();
+  document.addEventListener('visibilitychange', verifierVersion);
+  setInterval(verifierVersion, 5 * 60 * 1000);
+
   var chips = document.querySelectorAll('.chip');
   var tiles = document.querySelectorAll('.tile');
   chips.forEach(function(chip){

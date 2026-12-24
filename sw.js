@@ -9,5 +9,7 @@ self.addEventListener('activate', function (event) {
 });
 
 self.addEventListener('fetch', function (event) {
-  event.respondWith(fetch(event.request));
+  // La page elle-même est toujours revalidée auprès du serveur (pas de vieille copie)
+  var options = event.request.mode === 'navigate' ? { cache: 'no-cache' } : undefined;
+  event.respondWith(fetch(event.request, options));
 });
