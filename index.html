@@ -81,6 +81,43 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--c1),var(--c3) 55%
   .tile[data-cat]{grid-column:auto}
   .tile[data-cat="revision"],.tile[data-cat="sport"],.tile[data-cat="pratique"]{flex-direction:column;align-items:flex-start}
 }
+.sec{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 8px}
+.help{margin:0 0 22px;color:var(--muted)}
+.help summary{cursor:pointer;color:var(--fg);font-weight:600}
+/* ---- habillage ---- */
+.hero{margin-top:0;padding:0;border-radius:32px;overflow:hidden;background:#3B1E9E;color:#fff;isolation:isolate}
+.hero::before{content:none}
+.wall{display:flex;flex-direction:column;gap:14px;padding:18px 0 6px;transform:rotate(-5deg) scale(1.08)}
+.row{display:flex;gap:14px;justify-content:center}
+.row:nth-child(2){translate:36px 0}
+.wall img{width:72px;height:72px;flex:none;border-radius:20px;box-shadow:0 10px 22px rgba(12,4,48,.45);animation:pose .6s cubic-bezier(.2,1.4,.4,1) both}
+.row:nth-child(2) img{animation-delay:.1s}.row:nth-child(3) img{animation-delay:.2s}
+@keyframes pose{from{opacity:0;scale:.4}}
+@media (prefers-reduced-motion:reduce){.wall img{animation:none}}
+.say{padding:34px clamp(22px,5vw,52px) 38px;position:relative}
+.hero h1{font-size:clamp(2.5rem,8vw,4.8rem);max-width:12ch}
+.hero .lead{color:#DDD5FF}
+.cta{background:#FFD23F;color:#1C0F52;margin:0 8px 8px 0;border:0;font:inherit;font-weight:700;cursor:pointer}
+.cta.alt{background:#fff}
+.cta.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+#ios-help{color:#DDD5FF}
+#catalogue,#android{padding-top:48px}
+.bento{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;padding-bottom:16px}
+.tile.tile[data-cat]{grid-column:auto;display:grid;grid-template-columns:auto 1fr;align-items:start;align-content:start;column-gap:16px;row-gap:12px;padding:20px;border:0;border-radius:26px;--accent:var(--a);--ink:#fff;background:color-mix(in srgb,var(--a) 15%,var(--surface))}
+.tile::after{content:none}
+.ico,.ico img{width:76px;height:76px;border-radius:21px}
+.ico img{box-shadow:0 8px 18px -6px color-mix(in srgb,var(--a) 70%,transparent)}
+.body{display:contents}
+.badge{grid-column:2;grid-row:2;align-self:start;justify-self:start;background:none;padding:0;margin-top:-8px;text-transform:none;letter-spacing:0;color:color-mix(in srgb,var(--a) 70%,var(--fg));font-size:13px}
+.tile .ico{grid-column:1;grid-row:1/span 2}
+.tile h2{grid-column:2;grid-row:1;align-self:end;font-size:1.4rem;text-wrap:balance}
+.tile p,.tile .pts,.tile .go{grid-column:1/-1}
+.tile p{color:color-mix(in srgb,var(--fg) 78%,transparent)}
+.pts{gap:4px 14px}
+.pts li{background:none;border:0;padding:0}
+.go{justify-self:stretch;align-self:end;justify-content:center;margin-top:4px}
+#android .bento{padding-bottom:56px}
+@media (min-width:900px){.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center}.say{padding-block:56px}.hero h1{font-size:4.2rem}.wall{order:2;padding:0;transform:rotate(-8deg) scale(1.12)}}
 a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:13px}
 </style>
@@ -88,21 +125,24 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
 </head><body>
 <header class="wrap nav">
   <div class="logo"><i></i>NVZ APP</div>
-  <span class="count">15 applis</span>
+  <span class="count">15 web · 7 Android</span>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <h1 class="display">Toutes vos applis, <em>au même endroit.</em></h1>
-    <p class="lead">Jeux, histoires et outils de travail : chaque application s'ouvre directement dans votre navigateur, sans rien installer. D'autres arriveront bientôt.</p>
-    <a class="cta" href="#catalogue">Explorer
-      <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h10M10 5l4 4-4 4"/></svg>
-    </a>
-    <button id="add-home" class="cta" type="button" style="margin-left:10px;background:var(--surface);color:var(--fg);border:1px solid var(--line)">Ajouter à l'écran d'accueil</button>
+    <div class="wall" aria-hidden="true"><div class="row"><img src="icons/dtg-192.png" alt="" width="72" height="72"><img src="icons/doudou-run-192.png" alt="" width="72" height="72"><img src="icons/pushpull-192.png" alt="" width="72" height="72"><img src="icons/donetalist-192.png" alt="" width="72" height="72"><img src="icons/yen4ever-192.png" alt="" width="72" height="72"><img src="icons/mes-revisions-192.png" alt="" width="72" height="72"></div><div class="row"><img src="icons/kikibuzz-192.png" alt="" width="72" height="72"><img src="icons/doudou-kastou-192.png" alt="" width="72" height="72"><img src="icons/nvz-filtres-192.png" alt="" width="72" height="72"><img src="icons/foot-livz-192.png" alt="" width="72" height="72"><img src="icons/flashcards-lou-192.png" alt="" width="72" height="72"><img src="icons/fitme-192.png" alt="" width="72" height="72"></div><div class="row"><img src="icons/o2bof-192.png" alt="" width="72" height="72"><img src="icons/melokordia-192.png" alt="" width="72" height="72"><img src="icons/jeevay-192.png" alt="" width="72" height="72"><img src="icons/nvzcombat-192.png" alt="" width="72" height="72"><img src="icons/nvz-todo-192.png" alt="" width="72" height="72"><img src="icons/slim-points-192.png" alt="" width="72" height="72"></div></div>
+    <div class="say">
+    <h1 class="display">Toutes vos applis, au même endroit.</h1>
+    <p class="lead">Jeux, histoires et outils de travail : les applis web s'ouvrent dans votre navigateur, sans rien installer, et les applications Android se téléchargent plus bas. D'autres arriveront bientôt.</p>
+    <a class="cta" href="#catalogue">Applis web</a>
+    <a class="cta alt" href="#android">Android</a>
+    <button id="add-home" class="cta ghost" type="button">Ajouter à l'écran d'accueil</button>
     <p id="ios-help" class="lead" hidden style="margin-top:16px;font-size:.95rem">Sur iPhone : touchez le bouton Partager <span aria-hidden="true">⬆︎</span> de Safari, puis « Sur l'écran d'accueil ». Sur Android : ouvrez le menu <span aria-hidden="true">⋮</span> du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+  </div>
   </section>
 
   <section id="catalogue" aria-label="Catalogue">
+    <h2 class="display sec">Applis web</h2>
     <div class="filters" role="group" aria-label="Filtrer par catégorie">
       <button class="chip" type="button" data-filter="tous" aria-pressed="true">Tout</button>
       <button class="chip" type="button" data-filter="jeux" aria-pressed="false">
@@ -116,7 +156,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
     </div>
 
     <div class="bento">
-      <article class="tile" data-cat="jeux">
+      <article style="--a:#d13824" class="tile" data-cat="jeux">
         <div class="ico"><img src="icons/dtg-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Duel en 3D</span>
@@ -131,7 +171,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="jeux">
+      <article style="--a:#ae5b14" class="tile" data-cat="jeux">
         <div class="ico"><img src="icons/kikibuzz-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Quiz télé multijoueur</span>
@@ -146,7 +186,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="jeux">
+      <article style="--a:#d33217" class="tile" data-cat="jeux">
         <div class="ico"><img src="icons/o2bof-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Pizzeria en 3D</span>
@@ -161,7 +201,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="jeux">
+      <article style="--a:#11799c" class="tile" data-cat="jeux">
         <div class="ico"><img src="icons/doudou-run-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Course sans fin</span>
@@ -176,7 +216,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="jeux">
+      <article style="--a:#8a6b0f" class="tile" data-cat="jeux">
         <div class="ico"><img src="icons/doudou-kastou-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Casse-tout en 3D</span>
@@ -191,7 +231,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="pratique">
+      <article style="--a:#6d19e6" class="tile" data-cat="pratique">
         <div class="ico"><img src="icons/melokordia-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Guitare</span>
@@ -206,7 +246,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="sport">
+      <article style="--a:#dc1d18" class="tile" data-cat="sport">
         <div class="ico"><img src="icons/pushpull-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Musculation</span>
@@ -217,7 +257,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="pratique">
+      <article style="--a:#1771cf" class="tile" data-cat="pratique">
         <div class="ico"><img src="icons/nvz-filtres-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Retouche photo</span>
@@ -228,7 +268,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="sport">
+      <article style="--a:#b35814" class="tile" data-cat="sport">
         <div class="ico"><img src="icons/jeevay-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Itinéraires</span>
@@ -243,7 +283,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="pratique">
+      <article style="--a:#193ce6" class="tile" data-cat="pratique">
         <div class="ico"><img src="icons/donetalist-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Liste de cadeaux</span>
@@ -254,7 +294,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="sport">
+      <article style="--a:#24800f" class="tile" data-cat="sport">
         <div class="ico"><img src="icons/foot-livz-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Sport</span>
@@ -265,7 +305,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="jeux">
+      <article style="--a:#a75d15" class="tile" data-cat="jeux">
         <div class="ico"><img src="icons/dbz4ever-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Jeu de cartes</span>
@@ -280,7 +320,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="sport">
+      <article style="--a:#de212e" class="tile" data-cat="sport">
         <div class="ico"><img src="icons/nvzcombat-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Calendrier des combats</span>
@@ -291,7 +331,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="jeux">
+      <article style="--a:#107f6b" class="tile" data-cat="jeux">
         <div class="ico"><img src="icons/yen4ever-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Jeu de cartes</span>
@@ -307,7 +347,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
         </div>
       </article>
 
-      <article class="tile" data-cat="revision">
+      <article style="--a:#4619e6" class="tile" data-cat="revision">
         <div class="ico"><img src="icons/flashcards-lou-192.png" alt="" width="64" height="64"></div>
         <div class="body">
           <span class="badge">Révision</span>
@@ -323,9 +363,97 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
       </article>
     </div>
   </section>
+  <section id="android" aria-labelledby="t-android">
+    <h2 class="display sec" id="t-android">Applications Android</h2>
+    <p class="lead">À installer sur un téléphone ou une tablette Android (pas sur iPhone ni PC).</p>
+    <details class="help"><summary>Comment installer ?</summary>
+      <ol><li>Touche « Télécharger », puis ouvre le fichier téléchargé.</li><li>Si Android bloque, autorise l'installation depuis ton navigateur, puis reviens en arrière.</li><li>Touche « Installer ».</li></ol>
+    </details>
+    <div class="bento">
+      <article style="--a:#3b810e" class="tile" data-cat="pratique">
+        <div class="ico"><img src="icons/nvz-todo-192.png" alt="" width="64" height="64"></div>
+        <div class="body">
+          <span class="badge">Organisation</span>
+          <h2>NVZ to do list</h2>
+          <p>Tes tâches classées par priorité, avec une date si tu veux et ta progression en pourcentage.</p>
+          <a class="go" href="https://drive.usercontent.google.com/download?id=1v8TBnPqsg6xsm7ASyEPpznbFA2_bO-lL&amp;export=download&amp;confirm=t" rel="noopener">Télécharger
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M3 13h10"/></svg></a>
+        </div>
+      </article>
+
+      <article style="--a:#1770cf" class="tile" data-cat="revision">
+        <div class="ico"><img src="icons/mes-revisions-192.png" alt="" width="64" height="64"></div>
+        <div class="body">
+          <span class="badge">Cours</span>
+          <h2>Mes révisions</h2>
+          <p>Prends tes cours manuscrits en photo : ils deviennent des fiches claires, classées par matière.</p>
+          <ul class="pts"><li>Clé Gemini gratuite pour l'IA</li></ul>
+          <a class="go" href="https://drive.usercontent.google.com/download?id=1pVn-5SHBeUPN_c7oEZ6MN3XdW8dgOQUV&amp;export=download&amp;confirm=t" rel="noopener">Télécharger
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M3 13h10"/></svg></a>
+        </div>
+      </article>
+
+      <article style="--a:#de212e" class="tile" data-cat="sport">
+        <div class="ico"><img src="icons/nvzcombat-192.png" alt="" width="64" height="64"></div>
+        <div class="body">
+          <span class="badge">MMA et boxe</span>
+          <h2>NVZCombat</h2>
+          <p>Les combats à ne pas manquer, avec la date, l'heure de Paris et la chaîne.</p>
+          <a class="go" href="https://drive.usercontent.google.com/download?id=1ibsPIctuMz_G5wGpv_uFIx76iPWQocY3&amp;export=download&amp;confirm=t" rel="noopener">Télécharger
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M3 13h10"/></svg></a>
+        </div>
+      </article>
+
+      <article style="--a:#617b24" class="tile" data-cat="pratique">
+        <div class="ico"><img src="icons/fitme-192.png" alt="" width="64" height="64"></div>
+        <div class="body">
+          <span class="badge">Calories</span>
+          <h2>FitMe</h2>
+          <p>Prends ton repas en photo, l'IA estime les calories. Suivi du poids et conseils.</p>
+          <ul class="pts"><li>Clé Gemini gratuite pour l'IA</li></ul>
+          <a class="go" href="https://drive.usercontent.google.com/download?id=1Uq-JmTNeeOl11xbKjRv7fi_DesnXndi1&amp;export=download&amp;confirm=t" rel="noopener">Télécharger
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M3 13h10"/></svg></a>
+        </div>
+      </article>
+
+      <article style="--a:#24800f" class="tile" data-cat="sport">
+        <div class="ico"><img src="icons/foot-livz-192.png" alt="" width="64" height="64"></div>
+        <div class="body">
+          <span class="badge">Football</span>
+          <h2>Foot Livz</h2>
+          <p>Scores en direct, compos, stats, classements et mercato, aux couleurs de ton club.</p>
+          <a class="go" href="https://drive.usercontent.google.com/download?id=1X4FrkrNLYcbjplzkR3BuoypJtiwKWD3n&amp;export=download&amp;confirm=t" rel="noopener">Télécharger
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M3 13h10"/></svg></a>
+        </div>
+      </article>
+
+      <article style="--a:#3952c6" class="tile" data-cat="pratique">
+        <div class="ico"><img src="icons/slim-points-192.png" alt="" width="64" height="64"></div>
+        <div class="body">
+          <span class="badge">Régime à points</span>
+          <h2>Slim Points</h2>
+          <p>Mincir avec un système de points, sans rien s'interdire. Photo du repas, code-barres et recettes.</p>
+          <ul class="pts"><li>Clé Gemini gratuite pour l'IA</li></ul>
+          <a class="go" href="https://drive.usercontent.google.com/download?id=1Ac6vPMRf3CCci468frEPG3BB0qjR8ubH&amp;export=download&amp;confirm=t" rel="noopener">Télécharger
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M3 13h10"/></svg></a>
+        </div>
+      </article>
+
+      <article style="--a:#1771cf" class="tile" data-cat="pratique">
+        <div class="ico"><img src="icons/nvz-filtres-192.png" alt="" width="64" height="64"></div>
+        <div class="body">
+          <span class="badge">Retouche photo</span>
+          <h2>NVZ Filtres</h2>
+          <p>Filtres, effets, détourage et texte. Tes photos restent sur ton téléphone.</p>
+          <a class="go" href="https://drive.usercontent.google.com/download?id=1OrNQy9A1e-CbpdqDUR2YaluLE_qQSN9Q&amp;export=download&amp;confirm=t" rel="noopener">Télécharger
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M3 13h10"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
 </main>
 
-<footer class="wrap">Chaque application s'ouvre dans un nouvel onglet.</footer>
+<footer class="wrap">Les applis web s'ouvrent dans un nouvel onglet.</footer>
 
 <script>
 (function(){
@@ -379,6 +507,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
       var f = chip.getAttribute('data-filter');
       chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
       tiles.forEach(function(t){ t.hidden = !(f === 'tous' || t.getAttribute('data-cat') === f); });
+      var a = document.getElementById('android');
+      a.hidden = !a.querySelector('.tile:not([hidden])');
     });
   });
 })();
